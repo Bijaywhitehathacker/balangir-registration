@@ -1,0 +1,3 @@
+ "use client";
+import {useState} from "react";
+export default function LoginForm(){const [error,setError]=useState("");async function go(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const password=String(new FormData(e.currentTarget).get("password")||"");const r=await fetch("/api/admin/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password})});if(r.ok)location.href="/admin";else setError("Invalid login");}return <form onSubmit={go}><div className="field"><label>Admin Password</label><input name="password" type="password" required autoComplete="current-password"/></div>{error&&<p className="error">{error}</p>}<button className="btn">Login</button></form>}

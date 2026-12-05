@@ -1,0 +1,5 @@
+import {redirect} from "next/navigation";
+import {db} from "@/lib/db";
+import {isAdmin} from "@/lib/session";
+export const dynamic="force-dynamic";
+export default async function Admin(){if(!await isAdmin())redirect("/admin/login");const rows=await db.registration.findMany({orderBy:{createdAt:"desc"},take:500});return <main className="wrap"><section className="panel"><h1>Balangir Admin Dashboard</h1><p>Total shown: {rows.length} (latest 500)</p><div className="table-wrap"><table className="table"><thead><tr><th>Reg. No.</th><th>Candidate</th><th>Phone</th><th>Fee</th><th>Status</th><th>Created</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.registrationNo}</td><td>{r.name}</td><td>Not collected</td><td>₹5,000</td><td>{r.paymentStatus}</td><td>{r.createdAt.toLocaleString("en-IN")}</td></tr>)}</tbody></table></div><p className="muted">Candidate personal details are intentionally not shown in this basic list view. Add role-based access and audited export before production use.</p></section></main>}

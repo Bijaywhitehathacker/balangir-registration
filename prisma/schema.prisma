@@ -1,0 +1,21 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+model Registration {
+  id String @id @default(cuid())
+  registrationNo String @unique
+  name String
+  fatherName String
+  motherName String
+  address String
+  gender String
+  dateOfBirth DateTime
+  qrCodeId String? @unique
+  qrImageUrl String?
+  qrDataUrl String?
+  paymentId String? @unique
+  paymentStatus String @default("PENDING")
+  paidAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([paymentStatus, createdAt])
+}

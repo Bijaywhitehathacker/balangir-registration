@@ -1,0 +1,2 @@
+import RegistrationForm from "@/components/RegistrationForm";
+export default function Home(){return <main className="wrap"><header className="hero"><h1>REGISTRATION FOR BALANGIR</h1><div>Candidate Registration Portal</div></header><section className="panel"><h2>Candidate Details</h2><p className="muted">Please enter accurate details. Registration fee: ₹5,000.</p><RegistrationForm/><p className="muted">Your details will be used only to process this registration. Read the organiser's privacy and refund policy before paying.</p></section></main>}
